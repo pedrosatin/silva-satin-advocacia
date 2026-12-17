@@ -1,5 +1,11 @@
 {
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "silva-satin-advocacia.vercel.app" }],
+      "destination": "https://silvasatin.adv.br/:path*",
+      "permanent": true
+    }
   ]
 }
