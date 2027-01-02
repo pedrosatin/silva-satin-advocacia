@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Política de Privacidade | Silva Satin Advocacia</title>
     <meta
       name="description"
@@ -91,7 +91,7 @@
           />
           <span class="bname">SILVA SATIN</span>
         </a>
-        <nav class="menu">
+        <nav id="menu-principal" class="menu" aria-label="Navegação principal">
           <a href="/">Início</a>
           <a href="/#areas">Áreas</a>
           <a href="/#sobre">Sobre</a>
@@ -99,13 +99,13 @@
           <a href="/#contato">Contato</a>
         </nav>
         <div class="nav-side">
-          <a
-            href="/"
-            class="btn btn-dark"
-            style="padding:10px 20px;font-size:0.9rem"
-          >
+          <a href="/" class="btn btn-dark btn-nav">
             Voltar ao início
           </a>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+            <svg class="ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+            <svg class="ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3 1.4 1.4z"/></svg>
+          </button>
         </div>
       </div>
     </header>
@@ -306,5 +306,7 @@
         >
       </div>
     </footer>
+
+    <script src="/nav.js" defer></script>
   </body>
 </html>
