@@ -48,6 +48,14 @@
     }
   });
 
+  var hero = document.querySelector(".hero");
+  var floatingContact = document.querySelector(".wa-float");
+  if (hero && floatingContact && window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      floatingContact.classList.toggle("hero-visible", entries[entries.length - 1].isIntersecting);
+    }).observe(hero);
+  }
+
   if (window.matchMedia) {
     var desktopQuery = window.matchMedia("(min-width: 901px)");
     var onDesktop = function (e) {
