@@ -48,12 +48,26 @@
     }
   });
 
-  var hero = document.querySelector(".hero");
+  var contact = document.querySelector(".hero-cta .btn-wa");
   var floatingContact = document.querySelector(".wa-float");
-  if (hero && floatingContact && window.IntersectionObserver) {
-    new IntersectionObserver(function (entries) {
-      floatingContact.classList.toggle("hero-visible", entries[entries.length - 1].isIntersecting);
-    }).observe(hero);
+  if (contact && floatingContact && window.IntersectionObserver) {
+    var observer;
+    function observeContact() {
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver(function (entries) {
+        var entry = entries[entries.length - 1];
+        floatingContact.classList.toggle("cta-visible", entry.intersectionRatio >= 0.5);
+      }, {
+        rootMargin: "-" + header.offsetHeight + "px 0px 0px",
+        threshold: 0.5
+      });
+      observer.observe(contact);
+    }
+    if (window.ResizeObserver) {
+      new ResizeObserver(observeContact).observe(header);
+    } else {
+      observeContact();
+    }
   }
 
   if (window.matchMedia) {

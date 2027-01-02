@@ -265,11 +265,16 @@ footer .oab { color: var(--gold); }
   .nav-side .socials, .nav-side .btn-nav { display: none; }
   .menu .menu-socials { display: flex; gap: 12px; padding-top: 14px; margin-top: 6px; border-top: 1px solid rgba(var(--on-gold-rgb), 0.12); }
   .wrap { padding: 0 20px; }
-  .hero { padding: 112px 0 48px; }
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 112px 0 84px;
+  }
+  .hero#inicio { min-height: auto; padding-bottom: 48px; }
   .areas { padding-top: 48px; }
   .areas .sec-head { margin-bottom: 32px; }
   .cm { width: 100%; padding-inline: 18px; }
-  .wa-float.hero-visible { display: none; }
+  .wa-float.cta-visible:not(:focus) { display: none; }
   .wa-float { width: 52px; height: 52px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); right: 18px; }
   .wa-float svg { width: 28px; height: 28px; }
   footer { padding-bottom: 84px; }
