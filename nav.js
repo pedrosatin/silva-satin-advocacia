@@ -11,7 +11,22 @@
   }
 
   toggle.addEventListener("click", function () {
-    setOpen(!header.classList.contains("nav-open"));
+    var opening = !header.classList.contains("nav-open");
+    setOpen(opening);
+    if (opening) {
+      var firstLink = menu.querySelector("a");
+      if (firstLink) firstLink.focus();
+    }
+  });
+
+  header.addEventListener("focusout", function (event) {
+    if (
+      header.classList.contains("nav-open") &&
+      event.relatedTarget &&
+      !header.contains(event.relatedTarget)
+    ) {
+      setOpen(false);
+    }
   });
 
   menu.addEventListener("click", function (event) {
